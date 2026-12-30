@@ -21,7 +21,7 @@ test('course sets suit the study modes', () => {
       assert.equal(delatex(c.def), c.def)
       // Whichever side gets typed has to be short enough to type.
       if (s.id.startsWith('cas-')) assert.equal(asksForTerm(c.def), false, c.def)
-      else if (s.id !== 'questions-ouvertes' && asksForTerm(c.def)) assert.ok(c.term.length <= 65, c.term)
+      else if (!s.id.startsWith('questions-') && asksForTerm(c.def)) assert.ok(c.term.length <= 65, c.term)
     }
   }
 })

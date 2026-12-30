@@ -81,9 +81,9 @@ function Path() {
   return (
     <ol className="wl-path">
       {[
-        ['S1 et S2', 'Apprendre le cours'],
+        ['S1 à S6', 'Apprendre le cours'],
         ['Cas', 'Reconnaître les notions dans des exemples'],
-        ['Questions ouvertes', 'Rédiger, puis comparer au modèle'],
+        ['Examen', 'Rédiger, puis comparer au modèle'],
       ].map(([name, what], i) => (
         <li key={name} className="paper-card" style={at(0.2 + i * 0.55)}>
           <span className="wl-num" aria-hidden="true">{i + 1}</span>
@@ -107,7 +107,7 @@ function Week() {
 const STEPS: { title: ReactNode; text: string; scene: () => ReactNode }[] = [
   {
     title: <>Tout le cours, <span className="hl">en petites fiches.</span></>,
-    text: 'Les séances 1 et 2 de marketing de l’innovation, prêtes à réviser. Voici comment en profiter, en une minute.',
+    text: 'Les six séances de marketing de l’innovation, prêtes à réviser. Voici comment en profiter, en une minute.',
     scene: Fan,
   },
   {
@@ -127,7 +127,7 @@ const STEPS: { title: ReactNode; text: string; scene: () => ReactNode }[] = [
   },
   {
     title: <>Avance dans <span className="hl">cet ordre.</span></>,
-    text: 'Pour les questions ouvertes, choisis Approfondir, puis Expliquer.',
+    text: 'L’examen : 3 questions de cours et une étude de cas. Pour t’entraîner à rédiger, choisis Approfondir, puis Expliquer.',
     scene: Path,
   },
   {
