@@ -2,7 +2,7 @@ import { DEEP_TECHNIQUES, MIXED_REVIEW, PRACTICE_MODES } from './components/prac
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { useRoute, navigate, ToastHost } from './components/ui'
 import {
-  IChart, IGear, IHome, IPlus, IFolder, IMenu, IFlame,
+  IChart, IGear, IHome, ISpark, IPlus, IFolder, IMenu, IFlame,
   ISearch, ICards, ITrophy, ILayers, IUpload, IChevR,
 } from './components/Icons'
 import { useStore } from './lib/store'
@@ -11,6 +11,7 @@ import { dayKey, addDays, plural } from './lib/utils'
 import { gradient, initials } from './lib/gradients'
 
 import Dashboard from './routes/Dashboard'
+import Welcome from './routes/Welcome'
 import SetView from './routes/SetView'
 const SetEditor = lazy(() => import('./routes/SetEditor'))
 const Flashcards = lazy(() => import('./routes/Flashcards'))
@@ -241,6 +242,9 @@ function Sidebar({ open, close }: { open: boolean; close: () => void }) {
       </div>
 
       <div style={{ marginTop: 'auto', paddingTop: 12 }}>
+        <button className="side-item" onClick={() => goTo('/bienvenue')}>
+          <ISpark /> Mode d’emploi
+        </button>
         <button className="side-item" data-on={at('settings')} onClick={() => goTo('/settings')}>
           <IGear /> Réglages
         </button>
@@ -258,6 +262,7 @@ export default function App() {
   const streak = useStreak()
   const { level, into, span } = useLevel()
   const createSet = useStore(s => s.createSet)
+  const onboarded = useStore(s => s.settings.onboarded)
 
   useEffect(() => { setNavOpen(false) }, [seg.join('/')])
 
@@ -290,6 +295,9 @@ export default function App() {
     }
     return <Dashboard />
   }
+
+  // First visit to the home page, or reopened from the sidebar. Links to a set skip it.
+  if (seg[0] === 'bienvenue' || (!seg.length && !onboarded)) return <Welcome />
 
   return (
     <div className="app">

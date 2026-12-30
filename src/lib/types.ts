@@ -103,7 +103,7 @@ export interface Settings {
   aiKeys: Record<string, string>
   aiModel: string
   aiBaseUrl: string
-  /** Cleared once the visitor leaves the landing page for the app. */
+  /** Set once the visitor finishes or skips the welcome tour. */
   onboarded: boolean
 }
 

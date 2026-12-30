@@ -1789,3 +1789,79 @@ svg { flex-shrink: 0; }
   .game-art { gap: 12px; } .game-art .paper-card { width: 128px; }
   .calendar { padding-inline: 12px; } .calendar-grid { gap: 3px; } .calendar-day > span { left: 3px; top: 1px; font-size: 10px; }
 }
+
+/* ---------- welcome tour ----------
+   Every animation runs once and ends on the resting style, so turning motion
+   off simply shows the finished scene. */
+.wl { min-height: 100dvh; max-width: 860px; margin: 0 auto; padding: 18px 20px 24px; display: flex; flex-direction: column; }
+.wl-top { display: flex; justify-content: space-between; align-items: center; }
+.wl-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.wl-scene { width: 100%; min-height: 290px; display: grid; place-items: center; margin-bottom: 22px; }
+.wl-title { outline: none; margin-bottom: 14px; animation: rise .5s var(--ease-out) both; }
+.wl-text { max-width: 560px; animation: rise .5s .1s var(--ease-out) both; }
+.wl-foot { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding-top: 24px; }
+.wl-nav { margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+.wl-dots { display: flex; }
+.wl-dots button { width: 24px; height: 24px; display: grid; place-items: center; }
+.wl-dots button[aria-current] { width: 38px; }
+.wl-dots button::before { content: ''; width: 9px; height: 9px; border-radius: 9px; background: var(--line-strong); transition: width .3s var(--ease), background .3s; }
+.wl-dots button[aria-current]::before { width: 22px; background: var(--accent); }
+.wl small { display: block; font-size: 13px; }
+
+.wl-fan { position: relative; width: 170px; height: 220px; }
+.wl-fan-card { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 650; transform-origin: 50% 120%; transform: translateX(var(--x)) rotate(var(--r)); animation: wl-fan .8s var(--d) var(--ease-out) backwards; }
+@keyframes wl-fan { from { transform: translateY(60px); opacity: 0; } }
+
+.wl-try { display: grid; justify-items: center; gap: 18px; perspective: 1000px; }
+.wl-flip { display: grid; width: min(320px, 80vw); height: 200px; transform-style: preserve-3d; transition: transform .6s var(--ease); animation: wl-nudge .7s 1s ease-in-out 2; }
+.wl-flip[data-flipped="true"] { transform: rotateY(180deg); animation: none; }
+.wl-face { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; backface-visibility: hidden; }
+.wl-face b { font-size: 22px; line-height: 1.25; }
+.wl-face em { font-style: normal; font-size: 13px; }
+.wl-face-back { transform: rotateY(180deg); }
+.wl-grades { opacity: 0; transform: translateY(-8px); transition: opacity .3s .35s, transform .3s .35s; }
+.wl-grades[data-on="true"] { opacity: 1; transform: none; }
+@keyframes wl-nudge { 50% { transform: rotate(-3deg) scale(1.03); } }
+
+.wl-time { position: relative; width: 100%; max-width: 620px; display: grid; grid-template-columns: 1fr 1.4fr 1.9fr 2.4fr; }
+.wl-time-line { position: absolute; inset: 24px 0 auto; height: 4px; border-radius: 4px; background: var(--surface-3); overflow: hidden; }
+.wl-time-line i { display: block; height: 100%; background: var(--accent); animation: wl-grow 2.6s .3s linear backwards; transform-origin: left; }
+.wl-stop { position: relative; display: grid; justify-items: end; gap: 10px; font-size: 14px; }
+.wl-dot { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: #2fe0b0; color: #10231e; animation: wl-pop .5s var(--d) var(--ease-out) backwards; }
+@keyframes wl-grow { from { transform: scaleX(0); } }
+@keyframes wl-pop { from { transform: scale(0); opacity: 0; } 60% { transform: scale(1.18); opacity: 1; } }
+
+.wl-modes { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.wl-mode { display: flex; align-items: center; gap: 12px; padding: 14px; text-align: left; animation: wl-pop .45s var(--d) var(--ease-out) backwards; }
+.wl-mode small { color: var(--ink-2); }
+.wl-mode-ic { flex: none; width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; color: #14141c; }
+
+.wl-path { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.wl-path li { text-align: left; animation: wl-slide .55s var(--d) var(--ease-out) backwards; }
+.wl-path li:not(:last-child)::after { content: '→'; position: absolute; right: -23px; top: 50%; translate: 0 -50%; font-size: 20px; color: var(--ink-3); }
+.wl-num { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 12px; border-radius: 50%; background: #ffd84d; color: #14141c; font-weight: 700; }
+@keyframes wl-slide { from { transform: translateX(-30px); opacity: 0; } }
+
+.wl-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; width: min(480px, 100%); }
+.wl-week div { display: grid; justify-items: center; gap: 10px; }
+.wl-week i { width: 100%; max-width: 46px; aspect-ratio: 1; display: grid; place-items: center; font-style: normal; font-size: 20px; border-radius: 50%; background: #ffd84d; color: #14141c; animation: stamp .35s var(--d) var(--ease-out) backwards; }
+
+@media (max-width: 640px) {
+  .wl-scene { min-height: 250px; }
+  .wl-fan { width: 120px; height: 165px; }
+  .wl-fan-card { font-size: 13px; padding: 8px; }
+  .wl-fan-card:first-child, .wl-fan-card:last-child { display: none; }
+  .wl-modes { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .wl-mode { flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px; font-size: 14px; }
+  .wl-mode-ic { width: 34px; height: 34px; }
+  .wl-path { grid-template-columns: 1fr; gap: 22px; }
+  .wl-path li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+  .wl-path li:not(:last-child)::after { content: '↓'; right: 50%; top: auto; bottom: -26px; translate: 50% 0; }
+  .wl-num { margin: 0; flex: none; }
+  .wl-stop { font-size: 12px; }
+  .wl-dot { width: 40px; height: 40px; }
+  .wl-time-line { inset: 18px 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wl *, .wl *::before { animation: none !important; transition: none !important; }
+}
